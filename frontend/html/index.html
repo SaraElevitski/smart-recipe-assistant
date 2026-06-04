@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מלח פלפל - אתר מתכונים</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo-text">מלח <span class="logo-red">פלפל</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" onclick="loadRecipes()" class="nav-link active">כל המתכונים</a>
+                    <a href="/?category=1" onclick="loadRecipes(1)" class="nav-link ">מאפים</a>
+                    <a href="/?category=2" onclick="loadRecipes(2)" class="nav-link">קינוחים</a>
+                    <a href="/?category=3" onclick="loadRecipes(3)" class="nav-link">סלטים </a>
+                    <a href="/?category=4" onclick="loadRecipes(4)" class="nav-link">עיקריות</a>
+                     <a href="/?category=5" onclick="loadRecipes(5)" class="nav-link">תוספות</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="חפשו מתכון..." class="search-input">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-premium">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-text-content">
+                <span class="hero-badge">חדש בבלוג: חלות לשבת</span>
+                <h2 class="hero-main-title">הטעם הביתי שחיפשתם</h2>
+                <p class="hero-description">
+                    גלו אוסף נבחר של מתכונים ביתיים, מהקלאסיקות של אמא ועד למנות מודרניות ומפתיעות. 
+                    כל מתכון נכתב באהבה ועם דגש על הצלחה בכל פעם מחדש.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#featuredRecipes" class="btn-primary">בואו לבשל</a>
+                    <a href="?category=2" class="btn-secondary">משהו מתוק?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recipes-section" id="featuredRecipes">
+        <div class="container">
+            <div class="section-header">
+                <h3 class="section-title">המתכונים שלנו</h3>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="recipes-grid" id="featuredRecipesGrid">
+                <div class="loading">טוען את הטעמים הכי טובים...</div>
+            </div>
+
+            <div id="noResults" style="display: none; text-align: center; margin-top: 40px;">
+                <h3 style="color: #666;">לא נמצאו מתכונים בקטגוריה זו :(</h3>
+                <button onclick="window.location.href='/'" class="btn-secondary" style="margin-top: 15px;">חזרה לכל המתכונים</button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 מלח פלפל - יוצרים זיכרונות במטבח</p>
+        </div>
+    </footer>
+
+    <div id="ai-chat-wrapper">
+    <div id="chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            <span class="status-dot"></span>
+            מומחה האפייה של מלח פלפל
+            <button onclick="toggleChat()" class="close-chat">&times;</button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">שלום! אני כאן לכל שאלה בנושא אפייה ובישול. מה תרצו להכין היום?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="שאל אותי משהו..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()" id="send-btn">✈️</button>
+        </div>
+    </div>
+    <button class="ai-floating-btn" onclick="toggleChat()">
+        <span class="ai-icon">🤖</span>
+    </button>
+</div>
+
+    <script src="/static/js/main.js"></script>
+      <script src="/static/js/ai-helper.js"></script>
+</body>
+</html>

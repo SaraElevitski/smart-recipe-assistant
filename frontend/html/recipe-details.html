@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרטי מתכון - מלח פלפל</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo-text">מלח <span class="logo-red">פלפל</span></h1>
+                </div>
+                 <nav class="main-nav">
+                    <a href="/" onclick="loadRecipes()" class="nav-link active">כל המתכונים</a>
+                    <a href="/?category=1" onclick="loadRecipes(1)" class="nav-link active">מאפים</a>
+                    <a href="/?category=2" onclick="loadRecipes(2)" class="nav-link">קינוחים</a>
+                    <a href="/?category=3" onclick="loadRecipes(3)" class="nav-link">סלטים </a>
+                    <a href="/?category=4" onclick="loadRecipes(4)" class="nav-link">עיקריות</a>
+                     <a href="/?category=5" onclick="loadRecipes(5)" class="nav-link">תוספות</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="מה בא לך לעשות?" class="search-input">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="recipe-details-section">
+        <div class="container">
+            <div class="recipe-details" id="recipeDetails">
+                <div class="loading">טוען מתכון...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 מלח פלפל - כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <div id="ai-chat-wrapper">
+    <div id="chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            <span class="status-dot"></span>
+            מומחה האפייה של מלח פלפל
+            <button onclick="toggleChat()" class="close-chat">&times;</button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">שלום! אני כאן לכל שאלה בנושא אפייה ובישול. מה תרצו להכין היום?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="שאל אותי משהו..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()" id="send-btn">✈️</button>
+        </div>
+    </div>
+    <button class="ai-floating-btn" onclick="toggleChat()">
+        <span class="ai-icon">🤖</span>
+    </button>
+</div>
+
+    <script src="/static/js/recipe-details.js"></script>
+    <script src="/static/js/ai-helper.js"></script>
+</body>
+</html>

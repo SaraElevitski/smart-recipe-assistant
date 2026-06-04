@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול מתכונים - מלח פלפל</title>
+    <link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍳 ניהול מתכונים - מלח <span class="red-text">פלפל</span></h1>
+            <button id="logoutBtn" class="btn-secondary">יציאה</button>
+        </header>
+
+        <div id="loginSection" class="login-section">
+            <div class="login-box">
+                <h2>כניסת מנהל</h2>
+                <input type="password" id="passwordInput" placeholder="הזן סיסמה">
+                <button id="loginBtn" class="btn-primary">כניסה</button>
+                <p id="loginError" class="error-msg"></p>
+            </div>
+        </div>
+
+        <div id="adminSection" class="admin-section" style="display: none;">
+            
+            <div class="filters-bar">
+                <input type="text" id="searchInput" placeholder="חיפוש מתכון...">
+                <select id="categoryFilter">
+                    <option value="">כל הקטגוריות</option>
+                    <option value="1">מאפים</option>
+                    <option value="2">קינוחים</option>
+                    <option value="3">סלטים</option>
+                    <option value="4">עיקריות</option>
+                    <option value="5">תוספות</option>
+                </select>
+                <button id="addNewBtn" class="btn-success">+ הוסף מתכון חדש</button>
+            </div>
+
+            <div class="table-container">
+                <table id="recipesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>תמונה</th>
+                            <th>שם המתכון</th>
+                            <th>קטגוריה</th>
+                            <th>זמן הכנה</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recipesTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="recipeModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="modalTitle">הוסף מתכון חדש</h2>
+                    
+                    <form id="recipeForm">
+                        <input type="hidden" id="recipeId">
+                        
+                        <div class="form-group">
+                            <label>שם המתכון:</label>
+                            <input type="text" id="recipeTitle" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>תיאור:</label>
+                            <textarea id="recipeDescription" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>הוראות הכנה:</label>
+                            <textarea id="recipeInstructions" rows="6"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>זמן הכנה (דקות):</label>
+                                <input type="number" id="recipePrepTime">
+                            </div>
+
+                            <div class="form-group">
+                                <label>מנות:</label>
+                                <input type="number" id="recipeServings">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>קטגוריה:</label>
+                                <select id="recipeCategoryId" required>
+                                    <option value="">בחר קטגוריה</option>
+                                    <option value="1">מאפים</option>
+                                    <option value="2">קינוחים</option>
+                                    <option value="3">סלטים</option>
+                                    <option value="4">עיקריות</option>
+                                     <option value="5">תוספות</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>רמת קושי:</label>
+                                <select id="recipeDifficulty">
+                                    <option value="קל">קל</option>
+                                    <option value="בינוני">בינוני</option>
+                                    <option value="מתקדם">מתקדם</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>כתובת תמונה:</label>
+                            <input type="text" id="recipeImageUrl" placeholder="/static/images/recipes/example.jpg">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">שמור</button>
+                            <button type="button" id="cancelBtn" class="btn-secondary">ביטול</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/admin/admin.js"></script>
+</body>
+</html>

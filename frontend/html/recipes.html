@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מלח פלפל - אתר מתכונים</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo-text">מלח <span class="logo-red">פלפל</span></h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="/recipes-page" onclick="loadRecipes()" class="nav-link active">כל המתכונים</a>
+                    <a href="/recipes-page?category=1" onclick="loadRecipes(1)" class="nav-link active">מאפים</a>
+                    <a href="/recipes-page?category=2" onclick="loadRecipes(2)" class="nav-link">קינוחים</a>
+                    <a href="/recipes-page?category=3" onclick="loadRecipes(3)" class="nav-link">סלטים </a>
+                    <a href="/recipes-page?category=4" onclick="loadRecipes(4)" class="nav-link">עיקריות</a>
+                     <a href="/recipes-page?category=5" onclick="loadRecipes(5)" class="nav-link">תוספות</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="מה בא לך לעשות?" class="search-input">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">מתכונים ביתיים ומנצחים</h2>
+                <p class="hero-subtitle">מגוון מנות טריות וטעימות לכל שולחן ולכל אירוע</p>
+                <div class="hero-tags">
+                    <span class="tag">#בריאות</span>
+                    <span class="tag">#אפייה_ביתית</span>
+                    <span class="tag">#אוכל_טוב</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recipes-section">
+        <div class="container">
+            <div class="recipes-grid" id="featuredRecipes">
+                <div class="loading">טוען מתכונים...</div>
+            </div>
+            <div id="noResults" style="display: none; text-align: center; margin-top: 20px;">
+                <h3>לא נמצאו מתכונים בקטגוריה זו :(</h3>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 מלח פלפל - כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
